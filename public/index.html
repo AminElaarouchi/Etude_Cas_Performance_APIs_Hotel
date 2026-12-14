@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réservations d'hôtel</title><style>
+body{font-family:system-ui,sans-serif;max-width:850px;margin:2rem auto;padding:0 1rem;color:#162334}
+header{display:flex;justify-content:space-between;align-items:center}button{background:#075b83;color:white;border:0;padding:.6rem 1rem;border-radius:4px;cursor:pointer}
+input,select{padding:.5rem;margin:.25rem;border:1px solid #9aa;border-radius:4px}form{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+li{padding:.6rem;border-bottom:1px solid #ddd}label{display:block;margin:1rem 0}
+</style></head><body><div id="root"></div>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script>
+const h=React.createElement;
+function App(){
+ const [mode,setMode]=React.useState('REST'),[items,setItems]=React.useState([]),[error,setError]=React.useState('');
+ async function load(){try{const r=mode==='REST'?await fetch('/api/reservations'):await fetch('/graphql',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:'{ reservations { id clientId chambreId dateDebut dateFin preferences } }'})});
+  const data=await r.json();setItems(mode==='REST'?data:data.data.reservations);setError('');}catch(e){setError(e.message)}}
+ React.useEffect(()=>{load()},[mode]);
+ async function add(e){e.preventDefault();const f=new FormData(e.target);const input=Object.fromEntries(f.entries());input.clientId=Number(input.clientId);input.chambreId=Number(input.chambreId);
+  try{const r=mode==='REST'?await fetch('/api/reservations',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input)}):await fetch('/graphql',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:'mutation($input:ReservationInput!){createReservation(input:$input){id}}',variables:{input}})});
+   if(!r.ok)throw new Error(await r.text());e.target.reset();load()}catch(x){setError(x.message)}}
+ return h('main',null,h('header',null,h('h1',null,'Réservations d’hôtel'),h('button',{onClick:load},'Actualiser')),
+ h('label',null,'API utilisée : ',h('select',{value:mode,onChange:e=>setMode(e.target.value)},h('option',null,'REST'),h('option',null,'GraphQL'))),
+ h('form',{onSubmit:add},h('input',{name:'clientId',type:'number',min:1,placeholder:'Client ID',required:true}),h('input',{name:'chambreId',type:'number',min:1,placeholder:'Chambre ID',required:true}),h('input',{name:'dateDebut',type:'date',required:true}),h('input',{name:'dateFin',type:'date',required:true}),h('input',{name:'preferences',placeholder:'Préférences'}),h('button',null,'Réserver')),
+ error&&h('p',{role:'alert'},error),h('ul',null,items.map(x=>h('li',{key:x.id},`#${x.id} — client ${x.clientId}, chambre ${x.chambreId}, du ${x.dateDebut} au ${x.dateFin}`))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script></body></html>

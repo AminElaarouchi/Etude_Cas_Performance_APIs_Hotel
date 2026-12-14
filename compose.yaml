@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hotel
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - hotel_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel -d hotel"]
+      interval: 5s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://hotel:hotel_dev_only@postgres:5432/hotel
+      HTTP_PORT: 3000
+      GRPC_PORT: 50051
+    ports:
+      - "3000:3000"
+      - "50051:50051"
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  hotel_data:
