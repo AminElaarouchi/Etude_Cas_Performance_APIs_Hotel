@@ -24,8 +24,8 @@ const restCreated = await fetch(`${base}/api/reservations`, { method: 'POST', he
 assert.equal(restCreated.status, 201);
 const rest = await restCreated.json();
 assert.equal((await rpc('getReservation', { id: rest.id })).id, rest.id);
-const soapList = await soap('<ListReservationsRequest><limit>100</limit></ListReservationsRequest>');
-assert.match(soapList, new RegExp(`<id>${rest.id}</id>`));
+const soapItem = await soap(`<GetReservationRequest><id>${rest.id}</id></GetReservationRequest>`);
+assert.match(soapItem, new RegExp(`<id>${rest.id}</id>`));
 const graph = await fetch(`${base}/graphql`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: 'query($id:Int!){reservation(id:$id){id clientId}}', variables: { id: rest.id } }) });
 assert.equal((await graph.json()).data.reservation.id, rest.id);
 const soapUpdated = await soap(`<UpdateReservationRequest><id>${rest.id}</id><clientId>1</clientId><chambreId>2</chambreId><dateDebut>2027-01-10</dateDebut><dateFin>2027-01-12</dateFin><preferences>étage</preferences></UpdateReservationRequest>`);
