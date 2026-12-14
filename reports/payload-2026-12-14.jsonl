@@ -1,0 +1,8 @@
+{"protocol":"REST","concurrency":100,"requests":100,"payloadKb":10,"successful":100,"errors":0,"p50Ms":320.18,"p95Ms":420.3,"rps":214.34,"responseBytes":1168900}
+{"protocol":"SOAP","concurrency":100,"requests":100,"payloadKb":10,"successful":100,"errors":0,"p50Ms":195.49,"p95Ms":271.23,"rps":335.57,"responseBytes":1898800}
+{"protocol":"GraphQL","concurrency":100,"requests":100,"payloadKb":10,"successful":100,"errors":0,"p50Ms":481.72,"p95Ms":745.25,"rps":127.97,"responseBytes":1171600}
+{"protocol":"gRPC","concurrency":100,"requests":100,"payloadKb":10,"successful":100,"errors":0,"p50Ms":414.7,"p95Ms":474.79,"rps":202.35,"responseBytes":1170600}
+{"protocol":"REST","concurrency":100,"requests":100,"payloadKb":100,"successful":100,"errors":0,"p50Ms":316.64,"p95Ms":402.04,"rps":214.79,"responseBytes":1168900}
+{"protocol":"SOAP","concurrency":100,"requests":100,"payloadKb":100,"successful":100,"errors":0,"p50Ms":527.72,"p95Ms":585.86,"rps":164.08,"responseBytes":1898800}
+{"protocol":"GraphQL","concurrency":100,"requests":100,"payloadKb":100,"successful":100,"errors":0,"p50Ms":395.85,"p95Ms":529.54,"rps":176.78,"responseBytes":1171600}
+{"protocol":"gRPC","concurrency":100,"requests":100,"payloadKb":100,"successful":100,"errors":0,"p50Ms":333.06,"p95Ms":560.26,"rps":161.93,"responseBytes":1170600}

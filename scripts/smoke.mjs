@@ -3,10 +3,10 @@ import grpc from '@grpc/grpc-js';
 import protoLoader from '@grpc/proto-loader';
 import { resolve } from 'node:path';
 
-const base = process.env.BASE_URL || 'http://localhost:3000';
+const base = process.env.BASE_URL || 'http://127.0.0.1:3000';
 const proto = protoLoader.loadSync(resolve('proto/hotel.proto'));
 const Client = grpc.loadPackageDefinition(proto).hotel.HotelService;
-const client = new Client(process.env.GRPC_ADDRESS || 'localhost:50051', grpc.credentials.createInsecure());
+const client = new Client(process.env.GRPC_ADDRESS || '127.0.0.1:50051', grpc.credentials.createInsecure());
 const rpc = (name, request) => new Promise((ok, bad) => client[name](request, (e, r) => e ? bad(e) : ok(r)));
 const data = { clientId: 1, chambreId: 1, dateDebut: '2027-01-10', dateFin: '2027-01-12', preferences: 'calme' };
 function envelope(body) {
